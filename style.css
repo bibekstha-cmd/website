@@ -1,0 +1,61 @@
+/* Custom Color Palette & Typography Variables */
+:root {
+  --navy-950: #060d18;
+  --navy-900: #0b1628;
+  --navy-800: #11223d;
+  --teal-300: #5eead4;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--navy-950);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Dark Navy Utility Classes */
+.bg-navy-950 { background-color: var(--navy-950); }
+.bg-navy-950\/90 { background-color: rgba(6, 13, 24, 0.9); }
+.bg-navy-950\/80 { background-color: rgba(6, 13, 24, 0.8); }
+.bg-navy-950\/70 { background-color: rgba(6, 13, 24, 0.7); }
+
+.bg-navy-900 { background-color: var(--navy-900); }
+.bg-navy-900\/95 { background-color: rgba(11, 22, 40, 0.95); }
+.bg-navy-900\/90 { background-color: rgba(11, 22, 40, 0.9); }
+.bg-navy-900\/60 { background-color: rgba(11, 22, 40, 0.6); }
+.bg-navy-900\/50 { background-color: rgba(11, 22, 40, 0.5); }
+
+.bg-navy-800 { background-color: var(--navy-800); }
+.bg-navy-800\/90 { background-color: rgba(17, 34, 61, 0.9); }
+
+.text-navy-950 { color: var(--navy-950); }
+
+/* Subtle Cartographic Coordinate Grid Pattern */
+.bg-coord-grid {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Smooth Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--navy-800);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.45);
+}

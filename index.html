@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashanna Narayan Shrestha | Geomatics Engineering Portfolio</title>
+
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (Layout & Responsive Utilities) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-editorial: #f5f4ef;
+      --surface-editorial: rgba(255, 255, 255, 0.88);
+      --contour-ink: #374151;
+    }
+
+    body {
+      background-color: var(--bg-editorial);
+      color: #1e293b;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    .font-mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    @keyframes contourDriftSlow {
+      0% {
+        transform: translate3d(0px, 0px, 0);
+      }
+      50% {
+        transform: translate3d(-18px, 10px, 0);
+      }
+      100% {
+        transform: translate3d(0px, 0px, 0);
+      }
+    }
+
+    @keyframes contourDriftReverse {
+      0% {
+        transform: translate3d(0px, 0px, 0);
+      }
+      50% {
+        transform: translate3d(16px, -12px, 0);
+      }
+      100% {
+        transform: translate3d(0px, 0px, 0);
+      }
+    }
+
+    .contour-layer-a {
+      animation: contourDriftSlow 22s ease-in-out infinite;
+    }
+
+    .contour-layer-b {
+      animation: contourDriftReverse 28s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .contour-layer-a,
+      .contour-layer-b {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f5f4ef] text-slate-800 antialiased selection:bg-teal-600/15 selection:text-teal-900 relative overflow-x-hidden">
+
+  <!-- Background Geomatics Canvas: Clean Off-White + Subtle Moving Charcoal Topographic Contours -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#f5f4ef]" aria-hidden="true">
+    <!-- Layer A: Primary Thin Charcoal Topographic Contours -->
+    <svg class="contour-layer-a absolute -inset-6 w-[calc(100%+3rem)] h-[calc(100%+3rem)] opacity-[0.16]" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#374151" stroke-width="1" stroke-linecap="round">
+        <path d="M-120,145 C140,65 310,255 585,175 C855,95 1015,-35 1310,75 C1430,120 1525,180 1590,165" />
+        <path d="M-110,205 C165,120 335,310 610,225 C885,140 1035,20 1330,130 C1450,175 1535,235 1600,220" />
+        <path d="M-95,265 C190,175 360,365 635,275 C910,185 1055,75 1350,185 C1470,230 1545,290 1610,275" />
+        <path d="M-80,325 C215,235 385,420 660,325 C935,230 1075,130 1370,240 C1485,285 1555,345 1615,330" />
+        <path d="M-140,620 C125,530 355,710 645,610 C935,510 1125,385 1495,500" />
+        <path d="M-125,680 C150,585 380,765 670,665 C960,565 1145,440 1515,555" />
+        <path d="M-110,740 C175,640 405,820 695,720 C985,620 1165,495 1535,610" />
+        <path d="M-95,800 C200,695 430,875 720,775 C1010,675 1185,550 1555,665" />
+
+        <!-- Contour Rings (Upper Right) -->
+        <ellipse cx="1150" cy="220" rx="195" ry="92" transform="rotate(-12 1150 220)" />
+        <ellipse cx="1150" cy="220" rx="145" ry="65" transform="rotate(-12 1150 220)" />
+        <ellipse cx="1150" cy="220" rx="95" ry="40" transform="rotate(-12 1150 220)" />
+        <ellipse cx="1150" cy="220" rx="48" ry="18" transform="rotate(-12 1150 220)" />
+
+        <!-- Contour Rings (Lower Left) -->
+        <ellipse cx="250" cy="695" rx="220" ry="102" transform="rotate(9 250 695)" />
+        <ellipse cx="250" cy="695" rx="160" ry="72" transform="rotate(9 250 695)" />
+        <ellipse cx="250" cy="695" rx="102" ry="44" transform="rotate(9 250 695)" />
+        <ellipse cx="250" cy="695" rx="48" ry="19" transform="rotate(9 250 695)" />
+      </g>
+    </svg>
+
+    <!-- Layer B: Secondary Fine Charcoal Contour Offset -->
+    <svg class="contour-layer-b absolute -inset-6 w-[calc(100%+3rem)] h-[calc(100%+3rem)] opacity-[0.09]" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#374151" stroke-width="0.85" stroke-linecap="round">
+        <path d="M-130,455 C160,375 370,545 680,450 C990,355 1170,250 1520,365" />
+        <path d="M-115,505 C185,425 395,595 705,500 C1015,405 1195,300 1545,415" />
+        <path d="M-100,555 C210,475 420,645 730,550 C1040,455 1220,350 1570,465" />
+        <ellipse cx="830" cy="470" rx="165" ry="76" transform="rotate(-7 830 470)" />
+        <ellipse cx="830" cy="470" rx="112" ry="49" transform="rotate(-7 830 470)" />
+        <ellipse cx="830" cy="470" rx="60" ry="24" transform="rotate(-7 830 470)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-900/10 bg-[#f5f4ef]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-teal-700/10 border border-teal-700/25 flex items-center justify-center text-teal-800 group-hover:bg-teal-700/15 transition">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-semibold text-sm tracking-tight text-slate-900">Prashanna</span>
+          <span class="font-mono text-[10px] text-teal-800 tracking-wider uppercase">Geomatics Eng.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="#about" class="hover:text-teal-800 transition">About</a>
+        <a href="#experience" class="hover:text-teal-800 transition">Leadership</a>
+        <a href="#skills" class="hover:text-teal-800 transition">Skills</a>
+        <a href="#projects" class="hover:text-teal-800 transition">Projects</a>
+        <a href="#contact" class="hover:text-teal-800 transition">Contact</a>
+      </nav>
+
+      <!-- Live Coordinates Pill + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-slate-900/15 font-mono text-[11px] text-slate-700" title="Live Cursor Spatial Reference (Dhulikhel, Nepal)">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-600 animate-pulse"></span>
+          <span id="live-coords">27.6194° N, 85.5386° E</span>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-slate-900/15 text-slate-700 hover:text-teal-800 hover:border-teal-700/40 transition" aria-label="Toggle navigation">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-900/10 bg-[#f5f4ef]/95 px-5 py-4 space-y-3 text-sm font-medium">
+      <a href="#about" class="block py-1.5 text-slate-700 hover:text-teal-800">About</a>
+      <a href="#experience" class="block py-1.5 text-slate-700 hover:text-teal-800">Leadership</a>
+      <a href="#skills" class="block py-1.5 text-slate-700 hover:text-teal-800">Skills</a>
+      <a href="#projects" class="block py-1.5 text-slate-700 hover:text-teal-800">Projects</a>
+      <a href="#contact" class="block py-1.5 text-slate-700 hover:text-teal-800">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+
+    <!-- HERO SECTION -->
+    <section class="pt-14 pb-16 md:pt-24 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-slate-900/15 text-teal-900 text-xs font-mono">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-700"></i>
+          <span>Kathmandu University • Dhulikhel, Nepal</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-950 leading-[1.15]">
+          Prashanna Narayan <span class="text-teal-800">Shrestha</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl font-medium text-slate-700">
+          Fourth-Year Geomatics Engineering Undergraduate & Geospatial Enthusiast
+        </p>
+
+        <p class="text-slate-700 leading-relaxed max-w-2xl text-base">
+          Passionate about transforming spatial data into actionable geographic insights. Currently completing my Bachelor’s in Geomatics Engineering at Kathmandu University and serving as an Executive Member at Kathmandu University Youth Mappers, combining field surveying, GIS mapping, and open spatial data to solve real-world environmental and community challenges.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-900 text-[#f5f4ef] font-semibold text-sm hover:bg-teal-900 transition shadow-sm">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            Explore Projects
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/90 border border-slate-900/20 text-slate-900 font-medium text-sm hover:border-slate-900/45 transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Get In Touch
+          </a>
+          <button id="cv-placeholder-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-900/15 bg-white/60 text-slate-600 hover:text-slate-900 hover:border-slate-900/35 font-medium text-sm transition" title="CV link ready to be attached">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            CV / Resume (Soon)
+          </button>
+        </div>
+
+        <!-- Quick Social Links -->
+        <div class="flex flex-wrap items-center gap-4 pt-3 text-slate-600">
+          <a href="https://www.linkedin.com/in/prashanna-shrestha-a87a293a4?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono hover:text-teal-800 transition">
+            <i data-lucide="briefcase" class="w-4 h-4 text-teal-700"></i>
+            LinkedIn
+          </a>
+          <span class="text-slate-400">|</span>
+          <a href="https://www.facebook.com/bibek.shrestha.557324" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono hover:text-teal-800 transition">
+            <i data-lucide="globe" class="w-4 h-4 text-teal-700"></i>
+            Facebook
+          </a>
+          <span class="text-slate-400">|</span>
+          <a href="mailto:bibekstha772@gmail.com" class="inline-flex items-center gap-2 text-xs font-mono hover:text-teal-800 transition">
+            <i data-lucide="mail" class="w-4 h-4 text-teal-700"></i>
+            bibekstha772@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Geomatics Portrait Frame -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-sm">
+          <!-- Decorative Outer Frame -->
+          <div class="absolute -inset-3 rounded-2xl border border-slate-900/15 bg-white/40 pointer-events-none"></div>
+
+          <!-- Corner Survey Crosshairs -->
+          <span class="absolute -top-4 -left-4 font-mono text-slate-600 text-xs select-none">+</span>
+          <span class="absolute -top-4 -right-4 font-mono text-slate-600 text-xs select-none">+</span>
+          <span class="absolute -bottom-4 -left-4 font-mono text-slate-600 text-xs select-none">+</span>
+          <span class="absolute -bottom-4 -right-4 font-mono text-slate-600 text-xs select-none">+</span>
+
+          <div class="relative rounded-xl bg-white/90 border border-slate-900/15 p-5 shadow-lg">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-600 pb-3 border-b border-slate-900/10">
+              <span class="flex items-center gap-1.5 text-teal-900 font-medium">
+                <i data-lucide="crosshair" class="w-3.5 h-3.5 text-teal-700"></i>
+                STATION: KU-GEOM-04
+              </span>
+              <span>WGS84 / UTM 45N</span>
+            </div>
+
+            <!-- Profile Photo Frame -->
+            <div class="mt-4 aspect-[4/4.3] rounded-lg bg-[#eceae3] border border-slate-900/15 relative overflow-hidden group">
+              <img
+                src="profile.jpg"
+                alt="Prashanna Narayan Shrestha"
+                class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+              />
+              <!-- Subtle Vignette & Survey Corner Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-white/80 pointer-events-none"></div>
+              <div class="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-white/80 pointer-events-none"></div>
+              <div class="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-white/80 pointer-events-none"></div>
+              <div class="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-white/80 pointer-events-none"></div>
+
+              <!-- Fallback Placeholder if profile.jpg is missing -->
+              <div id="photo-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-[#eceae3]">
+                <div class="w-16 h-16 rounded-full bg-teal-700/10 border border-teal-700/25 flex items-center justify-center text-teal-800 mb-3">
+                  <i data-lucide="user" class="w-8 h-8"></i>
+                </div>
+                <p class="text-sm font-semibold text-slate-900">Prashanna Narayan Shrestha</p>
+                <p class="text-xs text-slate-600 mt-1 max-w-[220px]">Place <span class="text-teal-900 font-mono">profile.jpg</span> in the same folder to display your photo.</p>
+              </div>
+            </div>
+
+            <!-- Metadata Footer -->
+            <div class="mt-4 pt-3 border-t border-slate-900/10 grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-[#f5f4ef] rounded-md p-2.5 border border-slate-900/10">
+                <span class="block font-mono text-[10px] text-slate-500 uppercase">Academic Year</span>
+                <span class="font-semibold text-slate-900">4th Year Undergrad</span>
+              </div>
+              <div class="bg-[#f5f4ef] rounded-md p-2.5 border border-slate-900/10">
+                <span class="block font-mono text-[10px] text-slate-500 uppercase">Affiliation</span>
+                <span class="font-semibold text-slate-900">KU Youth Mappers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & EDUCATION -->
+    <section id="about" class="py-16 border-t border-slate-900/10">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs text-teal-800">01 //</span>
+        <h2 class="text-2xl font-bold text-slate-950 tracking-tight">About & Education</h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-slate-900/20 to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-7 bg-white/85 border border-slate-900/12 rounded-xl p-6 sm:p-7 space-y-4 shadow-sm">
+          <h3 class="text-lg font-semibold text-slate-950 flex items-center gap-2">
+            <i data-lucide="globe-2" class="w-5 h-5 text-teal-700"></i>
+            Geospatial Perspective
+          </h3>
+          <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+            As a fourth-year Geomatics Engineering student, I focus on understanding how spatial intelligence supports sustainable infrastructure, land administration, and disaster resilience. From spatial analysis in GIS to community-driven open mapping, I enjoy bridging precision measurement with practical digital tools.
+          </p>
+          <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+            This portfolio is designed as a growing digital showcase of my academic research, mapping initiatives, and technical work—with additional project case studies and interactive maps coming soon.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 bg-white/90 border border-slate-900/15 rounded-xl p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-teal-700/10 text-teal-900 font-mono text-xs mb-4">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+              Education
+            </span>
+            <h3 class="text-lg font-bold text-slate-950">Bachelor of Engineering in Geomatics Engineering</h3>
+            <p class="text-teal-800 font-medium text-sm mt-1">Kathmandu University (KU)</p>
+            <p class="text-slate-600 text-xs font-mono mt-1">Dhulikhel, Kavrepalanchok, Nepal • 4th Year Undergraduate</p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-900/10">
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Core focus areas: Geographic Information Systems (GIS), Remote Sensing, Land Surveying, Cartography, and Spatial Data Management.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP & INVOLVEMENT -->
+    <section id="experience" class="py-16 border-t border-slate-900/10">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs text-teal-800">02 //</span>
+        <h2 class="text-2xl font-bold text-slate-950 tracking-tight">Leadership & Community</h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-slate-900/20 to-transparent"></div>
+      </div>
+
+      <div class="bg-white/85 border border-slate-900/12 hover:border-slate-900/25 transition rounded-xl p-6 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-slate-950">Executive Member</h3>
+            <p class="text-teal-800 font-medium text-sm">Kathmandu University Youth Mappers</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-700/10 border border-teal-700/20 font-mono text-xs text-teal-900 w-fit">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+            Active Leadership
+          </span>
+        </div>
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+          Contributing to open geospatial data initiatives, organizing mapathons and peer GIS workshops, and collaborating with student mappers to build accessible spatial datasets for community resilience and sustainable development.
+        </p>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section id="skills" class="py-16 border-t border-slate-900/10">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs text-teal-800">03 //</span>
+        <h2 class="text-2xl font-bold text-slate-950 tracking-tight">Core Skills & Tools</h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-slate-900/20 to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <!-- Skill 1: GIS -->
+        <div class="bg-white/85 border border-slate-900/12 hover:border-slate-900/25 transition rounded-xl p-6 group shadow-sm">
+          <div class="w-11 h-11 rounded-lg bg-teal-700/10 border border-teal-700/20 flex items-center justify-center text-teal-800 mb-4 group-hover:scale-105 transition">
+            <i data-lucide="map" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-950 mb-1.5">Geographic Information Systems (GIS)</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Spatial data visualization, thematic cartography, multi-criteria overlay analysis, attribute management, and open mapping workflows.
+          </p>
+        </div>
+
+        <!-- Skill 2: Excel -->
+        <div class="bg-white/85 border border-slate-900/12 hover:border-slate-900/25 transition rounded-xl p-6 group shadow-sm">
+          <div class="w-11 h-11 rounded-lg bg-teal-700/10 border border-teal-700/20 flex items-center justify-center text-teal-800 mb-4 group-hover:scale-105 transition">
+            <i data-lucide="table" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-950 mb-1.5">Microsoft Excel</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Survey computation sheets, AHP weight calculations, statistical data analysis, formulas, and structured dataset organization.
+          </p>
+        </div>
+
+        <!-- Skill 3: Remote Sensing -->
+        <div class="bg-white/85 border border-slate-900/12 hover:border-slate-900/25 transition rounded-xl p-6 group shadow-sm">
+          <div class="w-11 h-11 rounded-lg bg-teal-700/10 border border-teal-700/20 flex items-center justify-center text-teal-800 mb-4 group-hover:scale-105 transition">
+            <i data-lucide="satellite" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-slate-950 mb-1.5">Remote Sensing</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Digital Elevation Model (DEM) processing, terrain and wetness derivatives, land cover interpretation, and satellite/aerial imagery analysis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-16 border-t border-slate-900/10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div class="flex items-center gap-3 flex-1">
+          <span class="font-mono text-xs text-teal-800">04 //</span>
+          <h2 class="text-2xl font-bold text-slate-950 tracking-tight">Featured Projects</h2>
+          <div class="h-px flex-1 bg-gradient-to-r from-slate-900/20 to-transparent"></div>
+        </div>
+        <span class="font-mono text-xs text-teal-900 bg-white/85 border border-slate-900/15 px-3 py-1 rounded-full w-fit">
+          2 Featured Projects
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project 01: Rupandehi Cereal Crop Suitability -->
+        <article class="rounded-xl bg-white/90 border border-slate-900/15 p-6 flex flex-col justify-between hover:border-slate-900/30 transition shadow-sm">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-teal-800 mb-3">
+              <span>PROJECT_01</span>
+              <span class="px-2 py-0.5 rounded bg-teal-700/10 text-teal-900 border border-teal-700/20">GIS & MCDA / AHP</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-950 mb-2 leading-snug">
+              GIS-Based Multi-Criteria Analysis for Agricultural Land Suitability of Cereal Crops in Rupandehi District
+            </h3>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              Evaluates suitability for rice, maize, and wheat in Rupandehi District using GIS and AHP (CR < 0.1) across slope, precipitation, aspect, soil pH, organic matter, and texture, classifying land into S1, S2, S3, and N and validating results against LULC and agricultural areas[cite: 33, 51, 52, 56, 57, 58, 61, 63].
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-700">
+              <span class="px-2 py-0.5 rounded bg-[#f5f4ef] border border-slate-900/12">ArcGIS Pro</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5f4ef] border border-slate-900/12">ArcMap</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5f4ef] border border-slate-900/12">Excel</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5f4ef] border border-slate-900/12">Google Earth</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-900/10 flex items-center justify-between text-xs font-mono text-teal-900">
+            <span>Academic Section Project</span>
+            <a href="final_report_m.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:underline text-teal-800 font-medium">
+              Final Report
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-teal-700"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 02: Makwanpur Thematic Mapping -->
+        <article class="rounded-xl bg-white/90 border border-slate-900/15 p-6 flex flex-col justify-between hover:border-slate-900/30 transition shadow-sm">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-teal-800 mb-3">
+              <span>PROJECT_02</span>
+              <span class="px-2 py-0.5 rounded bg-teal-700/10 text-teal-900 border border-teal-700/20">Thematic Cartography</span>
+            </div>
+
+            <!-- Interactive Thematic Map Preview -->
+            <div class="mb-4 rounded-lg overflow-hidden border border-slate-900/15 bg-[#f5f4ef]">
+              <img
+                id="makwanpur-map-img"
+                src="lulc.jpg"
+                alt="Makwanpur Land Use Land Cover Map"
+                class="w-full h-40 object-cover"
+              />
+              <div class="grid grid-cols-4 gap-1 p-1.5 bg-[#f5f4ef] border-t border-slate-900/10 font-mono text-[10px]">
+                <button type="button" data-map="lulc.jpg" data-alt="Makwanpur Land Use Land Cover Map" class="makwanpur-map-btn py-1 rounded bg-slate-900 text-[#f5f4ef] border border-slate-900">LULC</button>
+                <button type="button" data-map="literacy.jpg" data-alt="Makwanpur Literacy Rate Map" class="makwanpur-map-btn py-1 rounded bg-white text-slate-700 border border-slate-900/15 hover:border-slate-900/35">Literacy</button>
+                <button type="button" data-map="pop.jpg" data-alt="Makwanpur Population Distribution Map" class="makwanpur-map-btn py-1 rounded bg-white text-slate-700 border border-slate-900/15 hover:border-slate-900/35">Pop</button>
+                <button type="button" data-map="twi.jpg" data-alt="Makwanpur Topographical Wetness Index Map" class="makwanpur-map-btn py-1 rounded bg-white text-slate-700 border border-slate-900/15 hover:border-slate-900/35">TWI</button>
+              </div>
+            </div>
+
+            <h3 class="text-base font-bold text-slate-950 mb-2 leading-snug">
+              Thematic Mapping of Makwanpur District (Literacy, Population, LULC & TWI)
+            </h3>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              Produced thematic maps for Makwanpur District covering literacy rate distribution, dot-density population mapping (1 dot = 1,000), Land Use Land Cover (LULC) classification, and Topographical Wetness Index (TWI) across local units[cite: 24, 25, 26, 27].
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-700">
+              <span class="px-2 py-0.5 rounded bg-[#f5f4ef] border border-slate-900/12">ArcMap</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5f4ef] border border-slate-900/12">Excel</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5f4ef] border border-slate-900/12">Google Earth</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-900/10 flex items-center justify-between text-xs font-mono text-teal-900">
+            <span>4 Thematic Maps • Makwanpur</span>
+            <i data-lucide="layers" class="w-4 h-4 text-teal-700"></i>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT & SOCIALS -->
+    <section id="contact" class="py-16 border-t border-slate-900/10">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="font-mono text-xs text-teal-800">05 //</span>
+        <h2 class="text-2xl font-bold text-slate-950 tracking-tight">Connect & Contact</h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-slate-900/20 to-transparent"></div>
+      </div>
+
+      <div class="bg-white/90 border border-slate-900/15 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
+        <div class="lg:col-span-6 space-y-3">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-950">Let’s collaborate on geospatial & mapping initiatives.</h3>
+          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+            Whether you want to discuss GIS projects, Youth Mappers collaborations, internships, or research opportunities, feel free to reach out directly via email or social platforms.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <!-- Email Card with Copy Action -->
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#f5f4ef] border border-slate-900/12 hover:border-slate-900/30 transition">
+            <a href="mailto:bibekstha772@gmail.com" class="flex items-center gap-3 min-w-0">
+              <span class="w-9 h-9 rounded-lg bg-teal-700/10 text-teal-800 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </span>
+              <div class="truncate">
+                <span class="block text-[11px] font-mono text-slate-500">Email</span>
+                <span class="text-sm font-medium text-slate-900 truncate">bibekstha772@gmail.com</span>
+              </div>
+            </a>
+            <button id="copy-email-btn" data-email="bibekstha772@gmail.com" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-900 hover:text-[#f5f4ef] text-slate-800 font-mono text-xs border border-slate-900/15 transition shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <!-- LinkedIn Link -->
+          <a href="https://www.linkedin.com/in/prashanna-shrestha-a87a293a4?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#f5f4ef] border border-slate-900/12 hover:border-slate-900/30 transition group">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-teal-700/10 text-teal-800 flex items-center justify-center">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <span class="block text-[11px] font-mono text-slate-500">LinkedIn</span>
+                <span class="text-sm font-medium text-slate-900 group-hover:text-teal-800 transition">Prashanna Shrestha</span>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-teal-800 transition"></i>
+          </a>
+
+          <!-- Facebook Link -->
+          <a href="https://www.facebook.com/bibek.shrestha.557324" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#f5f4ef] border border-slate-900/12 hover:border-slate-900/30 transition group">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-teal-700/10 text-teal-800 flex items-center justify-center">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <span class="block text-[11px] font-mono text-slate-500">Facebook</span>
+                <span class="text-sm font-medium text-slate-900 group-hover:text-teal-800 transition">Prashanna Narayan Shrestha</span>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-teal-800 transition"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-slate-900/10 py-8 mt-8 bg-[#f5f4ef]/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <p>© <span id="year"></span> Prashanna Narayan Shrestha • Geomatics Engineering</p>
+      <p class="font-mono text-teal-900">Datum: WGS 1984 • Dhulikhel, Nepal</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[#f5f4ef] text-xs font-mono shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400"></i>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Map Tab Switcher for Makwanpur Card -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const mapImg = document.getElementById("makwanpur-map-img");
+      const mapButtons = document.querySelectorAll(".makwanpur-map-btn");
+      if (!mapImg || !mapButtons.length) return;
+
+      mapButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mapImg.src = btn.dataset.map;
+          mapImg.alt = btn.dataset.alt;
+
+          mapButtons.forEach((b) => {
+            b.className = "makwanpur-map-btn py-1 rounded bg-white text-slate-700 border border-slate-900/15 hover:border-slate-900/35";
+          });
+          btn.className = "makwanpur-map-btn py-1 rounded bg-slate-900 text-[#f5f4ef] border border-slate-900";
+        });
+      });
+    });
+  </script>
+
+  <!-- Custom External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
